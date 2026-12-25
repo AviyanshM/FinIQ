@@ -1,0 +1,50 @@
+.boot { min-height: 100dvh; display: grid; place-items: center; }
+.boot img { animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: 0.35; } }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 70; background: var(--surface); padding: 8px 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 400 24px/1 var(--serif); color: var(--ink); }
+a:has(> .brand) { text-decoration: none; }
+
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100dvh; }
+.rail { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 18px; padding: 18px 14px 14px; border-right: 1px solid var(--line); background: var(--surface); }
+.rail > a { padding: 0 8px; }
+.rail ul { display: grid; gap: 1px; }
+.rail-groups { display: grid; gap: 12px; align-content: start; flex: 1; min-height: 0; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+.rail-title { font-size: 12px; color: var(--ink-2); padding: 0 12px 4px; }
+.rail li a, .more-list a { display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-radius: var(--radius-control); color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.rail li a:hover, .more-list a:hover { background: var(--sunken); color: var(--ink); }
+.rail li a[aria-current], .more-list a[aria-current] { background: var(--accent-soft); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
+.rail-user { margin-top: auto; display: flex; align-items: center; gap: 10px; }
+.rail-user > div { min-width: 0; flex: 1; display: grid; font-size: 12px; line-height: 1.4; }
+.rail-user strong, .rail-user span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+.content { min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 6px; padding: 12px 28px; background: color-mix(in srgb, var(--ground) 86%, transparent); backdrop-filter: blur(10px); }
+.topbar-brand { display: none; margin-right: auto; }
+.search { display: flex; align-items: center; gap: 10px; margin-right: auto; width: min(360px, 100%); height: 36px; padding: 0 10px 0 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink-2); }
+.search span { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; }
+kbd { font: 500 11px var(--sans); border: 1px solid var(--line-strong); border-radius: 5px; padding: 1px 6px; }
+.badge { position: absolute; top: 2px; right: 0; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--bad); color: var(--ground); font-size: 10px; font-weight: 600; line-height: 17px; }
+.page { padding: 12px 28px 64px; max-width: 1360px; margin: 0 auto; }
+.tabbar { display: none; }
+
+.palette { margin-top: 12vh; padding: 10px; width: min(560px, calc(100vw - 24px)); }
+.palette ul { max-height: 46vh; overflow: auto; margin-top: 8px; }
+.palette li { padding: 10px 12px; border-radius: var(--radius-control); cursor: pointer; }
+.palette li[aria-selected='true'] { background: var(--accent-soft); }
+.more-list { display: grid; margin-bottom: 16px; }
+
+@media (max-width: 860px) {
+  .shell { display: block; }
+  .rail, .search span, .search kbd { display: none; }
+  .topbar { padding: 10px 14px; }
+  .topbar-brand { display: block; }
+  .search { width: 36px; margin: 0; justify-content: center; padding: 0; border-color: transparent; background: transparent; }
+  .page { padding: 8px 14px calc(96px + env(safe-area-inset-bottom)); }
+  .tabbar { display: block; position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar ul { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .tabbar a, .tabbar button { width: 100%; display: grid; justify-items: center; gap: 2px; padding: 9px 0; border: 0; background: none; font-size: 11px; color: var(--ink-2); text-decoration: none; }
+  .tabbar [aria-current] { color: var(--accent); font-weight: 600; }
+}

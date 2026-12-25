@@ -1,0 +1,51 @@
+/* Colours are drawn from banknote inks: violet-blue on cool paper, or on deep indigo. */
+:root {
+  color-scheme: light;
+  --ground: #eff0f5;
+  --surface: #ffffff;
+  --sunken: #f4f4f9;
+  --line: #dcdde9;
+  --line-strong: #c3c5da;
+  --ink: #171936;
+  --ink-2: #575b7c;
+  --accent: #4a3aa7;
+  --accent-strong: #382b85;
+  --accent-soft: #ecebfa;
+  --on-accent: #ffffff;
+  --good: #0d7049;
+  --bad: #b0213d;
+  --warn: #8a5a00;
+  --series-1: #4a3aa7;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --shadow: 0 24px 60px -24px rgb(23 25 54 / 0.35);
+
+  --serif: 'Instrument Serif', 'Crimson Text', Georgia, serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius-control: 8px;
+  --radius-panel: 16px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ground: #0e1024;
+  --surface: #171a33;
+  --sunken: #111329;
+  --line: #2a2e52;
+  --line-strong: #3d4270;
+  --ink: #eceef9;
+  --ink-2: #a5a8ca;
+  --accent: #9b90f0;
+  --accent-strong: #b5adf5;
+  --accent-soft: #252650;
+  --on-accent: #0e1024;
+  --good: #4fd1a0;
+  --bad: #ff8095;
+  --warn: #f0b44c;
+  --series-1: #9085e9;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --shadow: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+}

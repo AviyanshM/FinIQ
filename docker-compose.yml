@@ -1,0 +1,22 @@
+services:
+  finiq:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+      JWT_SECRET: ${JWT_SECRET:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      MARKET_DATA: ${MARKET_DATA:-yahoo}
+      PUTER_AI: ${PUTER_AI:-false}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-6}
+    volumes:
+      - finiq_data:/app/data
+
+volumes:
+  finiq_data:
